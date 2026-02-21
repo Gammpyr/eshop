@@ -30,11 +30,7 @@ class SupplierAdmin(admin.ModelAdmin):
             url = reverse('admin:eshop_supplier_change', args=[obj.supplier.id])
 
             from django.utils.html import format_html
-            return format_html(
-                '<a href="{}">{}</a>',
-                url,
-                f'{obj.supplier.name} ({obj.supplier.country}, {obj.supplier.city})'
-            )
+            return format_html('<a href="{}">{}</a>', url, obj.supplier)
         return "-"
 
     def clear_debt(self, request, queryset):

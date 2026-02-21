@@ -22,12 +22,8 @@ class SupplierSerializer(serializers.ModelSerializer):
     class Meta:
         model = Supplier
         fields = '__all__'
+        read_only_fields = ('debt', )
 
-
-# class ContactSerializer(serializers.ModelSerializer):
-#     class Meta:
-#         model = Contact
-#         fields = '__all__'
 
 class ProductSerializer(serializers.ModelSerializer):
     class Meta:

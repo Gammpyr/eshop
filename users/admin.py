@@ -1,3 +1,26 @@
 from django.contrib import admin
 
-# Register your models here.
+from users.models import User
+
+
+@admin.register(User)
+class UsersAdmin(admin.ModelAdmin):
+    list_display = (
+        "username",
+        "id",
+        "first_name",
+        "last_name",
+        "email",
+    )
+    list_filter = (
+        "first_name",
+        "last_name",
+    )
+    search_fields = (
+        "first_name",
+        "last_name",
+        "username",
+        "country",
+        "email",
+        "phone_number",
+    )

@@ -8,56 +8,84 @@ class Migration(migrations.Migration):
 
     initial = True
 
-    dependencies = [
-    ]
+    dependencies = []
 
     operations = [
         migrations.CreateModel(
-            name='Contact',
+            name="Contact",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('email', models.EmailField(max_length=254, verbose_name='email')),
-                ('country', models.CharField(blank=True, max_length=255, null=True, verbose_name='Страна')),
-                ('city', models.CharField(blank=True, max_length=255, null=True, verbose_name='Город')),
-                ('street', models.CharField(blank=True, max_length=255, null=True, verbose_name='Улица')),
-                ('house', models.CharField(blank=True, max_length=30, null=True, verbose_name='Дом')),
+                ("id", models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name="ID")),
+                ("email", models.EmailField(max_length=254, verbose_name="email")),
+                ("country", models.CharField(blank=True, max_length=255, null=True, verbose_name="Страна")),
+                ("city", models.CharField(blank=True, max_length=255, null=True, verbose_name="Город")),
+                ("street", models.CharField(blank=True, max_length=255, null=True, verbose_name="Улица")),
+                ("house", models.CharField(blank=True, max_length=30, null=True, verbose_name="Дом")),
             ],
             options={
-                'verbose_name': 'Контакт',
-                'verbose_name_plural': 'Контакты',
-                'ordering': ['email'],
+                "verbose_name": "Контакт",
+                "verbose_name_plural": "Контакты",
+                "ordering": ["email"],
             },
         ),
         migrations.CreateModel(
-            name='Product',
+            name="Product",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('name', models.CharField(max_length=255, unique=True, verbose_name='Название')),
-                ('model', models.CharField(max_length=255, verbose_name='Модель')),
-                ('launch_date', models.DateField(verbose_name='Дата выхода на рынок')),
+                ("id", models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name="ID")),
+                ("name", models.CharField(max_length=255, unique=True, verbose_name="Название")),
+                ("model", models.CharField(max_length=255, verbose_name="Модель")),
+                ("launch_date", models.DateField(verbose_name="Дата выхода на рынок")),
             ],
             options={
-                'verbose_name': 'Продукт',
-                'verbose_name_plural': 'Продукты',
-                'ordering': ['name'],
+                "verbose_name": "Продукт",
+                "verbose_name_plural": "Продукты",
+                "ordering": ["name"],
             },
         ),
         migrations.CreateModel(
-            name='Supplier',
+            name="Supplier",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('name', models.CharField(max_length=255, unique=True, verbose_name='Название')),
-                ('debt', models.DecimalField(decimal_places=2, max_digits=10, verbose_name='Задолженность перед поставщиком')),
-                ('created_at', models.DateTimeField(auto_now_add=True, verbose_name='Дата создания')),
-                ('level', models.IntegerField(default=0, verbose_name='Уровень иерархии')),
-                ('contact', models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.CASCADE, to='eshop.contact', verbose_name='Контакты')),
-                ('products', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to='eshop.product', verbose_name='Продукты')),
-                ('supplier', models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.CASCADE, related_name='suppliers', to='eshop.supplier', verbose_name='Поставщик')),
+                ("id", models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name="ID")),
+                ("name", models.CharField(max_length=255, unique=True, verbose_name="Название")),
+                (
+                    "debt",
+                    models.DecimalField(
+                        decimal_places=2, max_digits=10, verbose_name="Задолженность перед поставщиком"
+                    ),
+                ),
+                ("created_at", models.DateTimeField(auto_now_add=True, verbose_name="Дата создания")),
+                ("level", models.IntegerField(default=0, verbose_name="Уровень иерархии")),
+                (
+                    "contact",
+                    models.ForeignKey(
+                        blank=True,
+                        null=True,
+                        on_delete=django.db.models.deletion.CASCADE,
+                        to="eshop.contact",
+                        verbose_name="Контакты",
+                    ),
+                ),
+                (
+                    "products",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE, to="eshop.product", verbose_name="Продукты"
+                    ),
+                ),
+                (
+                    "supplier",
+                    models.ForeignKey(
+                        blank=True,
+                        null=True,
+                        on_delete=django.db.models.deletion.CASCADE,
+                        related_name="suppliers",
+                        to="eshop.supplier",
+                        verbose_name="Поставщик",
+                    ),
+                ),
             ],
             options={
-                'verbose_name': 'Поставщик',
-                'verbose_name_plural': 'Поставщики',
-                'ordering': ['name'],
+                "verbose_name": "Поставщик",
+                "verbose_name_plural": "Поставщики",
+                "ordering": ["name"],
             },
         ),
     ]

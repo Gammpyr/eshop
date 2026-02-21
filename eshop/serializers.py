@@ -1,16 +1,18 @@
 from rest_framework import serializers
 
-from eshop.models import Supplier, Contact, Product
+from eshop.models import Product, Supplier
 
 
 class SupplierSerializer(serializers.ModelSerializer):
 
     def create(self, validated_data):
 
-        products = validated_data.pop('products', [])
-        supplier = Supplier.objects.create(**validated_data)
+        products = validated_data.pop("products", [])
+        supplier = Supplier(**validated_data)
+
         if products:
             supplier.products.set(products)
+
         if supplier.supplier:
             supplier.level = supplier.supplier.level + 1
 
@@ -19,15 +21,11 @@ class SupplierSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Supplier
-        fields = '__all__'
+        fields = "__all__"
+        read_only_fields = ("debt",)
 
-
-class ContactSerializer(serializers.ModelSerializer):
-    class Meta:
-        model = Contact
-        fields = '__all__'
 
 class ProductSerializer(serializers.ModelSerializer):
     class Meta:
         model = Product
-        fields = '__all__'
+        fields = "__all__"

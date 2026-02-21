@@ -7,28 +7,37 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('eshop', '0002_remove_supplier_contact_supplier_city_and_more'),
+        ("eshop", "0002_remove_supplier_contact_supplier_city_and_more"),
     ]
 
     operations = [
         migrations.AlterField(
-            model_name='supplier',
-            name='email',
-            field=models.EmailField(blank=True, max_length=254, null=True, verbose_name='email'),
+            model_name="supplier",
+            name="email",
+            field=models.EmailField(blank=True, max_length=254, null=True, verbose_name="email"),
         ),
         migrations.AlterField(
-            model_name='supplier',
-            name='name',
-            field=models.CharField(max_length=255, verbose_name='Название'),
+            model_name="supplier",
+            name="name",
+            field=models.CharField(max_length=255, verbose_name="Название"),
         ),
         migrations.AlterField(
-            model_name='supplier',
-            name='products',
-            field=models.ManyToManyField(blank=True, null=True, related_name='products', to='eshop.product', verbose_name='Продукты'),
+            model_name="supplier",
+            name="products",
+            field=models.ManyToManyField(
+                blank=True, null=True, related_name="products", to="eshop.product", verbose_name="Продукты"
+            ),
         ),
         migrations.AlterField(
-            model_name='supplier',
-            name='supplier',
-            field=models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.SET_NULL, related_name='suppliers', to='eshop.supplier', verbose_name='Поставщик'),
+            model_name="supplier",
+            name="supplier",
+            field=models.ForeignKey(
+                blank=True,
+                null=True,
+                on_delete=django.db.models.deletion.SET_NULL,
+                related_name="suppliers",
+                to="eshop.supplier",
+                verbose_name="Поставщик",
+            ),
         ),
     ]

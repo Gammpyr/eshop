@@ -7,69 +7,79 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('eshop', '0001_initial'),
+        ("eshop", "0001_initial"),
     ]
 
     operations = [
         migrations.RemoveField(
-            model_name='supplier',
-            name='contact',
+            model_name="supplier",
+            name="contact",
         ),
         migrations.AddField(
-            model_name='supplier',
-            name='city',
-            field=models.CharField(blank=True, max_length=255, null=True, verbose_name='Город'),
+            model_name="supplier",
+            name="city",
+            field=models.CharField(blank=True, max_length=255, null=True, verbose_name="Город"),
         ),
         migrations.AddField(
-            model_name='supplier',
-            name='country',
-            field=models.CharField(blank=True, max_length=255, null=True, verbose_name='Страна'),
+            model_name="supplier",
+            name="country",
+            field=models.CharField(blank=True, max_length=255, null=True, verbose_name="Страна"),
         ),
         migrations.AddField(
-            model_name='supplier',
-            name='email',
-            field=models.EmailField(max_length=254, null=True, verbose_name='email'),
+            model_name="supplier",
+            name="email",
+            field=models.EmailField(max_length=254, null=True, verbose_name="email"),
         ),
         migrations.AddField(
-            model_name='supplier',
-            name='house',
-            field=models.CharField(blank=True, max_length=30, null=True, verbose_name='Дом'),
+            model_name="supplier",
+            name="house",
+            field=models.CharField(blank=True, max_length=30, null=True, verbose_name="Дом"),
         ),
         migrations.AddField(
-            model_name='supplier',
-            name='street',
-            field=models.CharField(blank=True, max_length=255, null=True, verbose_name='Улица'),
+            model_name="supplier",
+            name="street",
+            field=models.CharField(blank=True, max_length=255, null=True, verbose_name="Улица"),
         ),
         migrations.AlterField(
-            model_name='product',
-            name='launch_date',
-            field=models.DateField(blank=True, null=True, verbose_name='Дата выхода на рынок'),
+            model_name="product",
+            name="launch_date",
+            field=models.DateField(blank=True, null=True, verbose_name="Дата выхода на рынок"),
         ),
         migrations.AlterField(
-            model_name='product',
-            name='model',
-            field=models.CharField(blank=True, max_length=255, null=True, verbose_name='Модель'),
+            model_name="product",
+            name="model",
+            field=models.CharField(blank=True, max_length=255, null=True, verbose_name="Модель"),
         ),
         migrations.AlterField(
-            model_name='supplier',
-            name='debt',
-            field=models.DecimalField(decimal_places=2, default=0, max_digits=10, verbose_name='Задолженность перед поставщиком'),
+            model_name="supplier",
+            name="debt",
+            field=models.DecimalField(
+                decimal_places=2, default=0, max_digits=10, verbose_name="Задолженность перед поставщиком"
+            ),
         ),
         migrations.RemoveField(
-            model_name='supplier',
-            name='products',
+            model_name="supplier",
+            name="products",
         ),
         migrations.AlterField(
-            model_name='supplier',
-            name='supplier',
-            field=models.ForeignKey(null=True, on_delete=django.db.models.deletion.SET_NULL, related_name='suppliers', to='eshop.supplier', verbose_name='Поставщик'),
+            model_name="supplier",
+            name="supplier",
+            field=models.ForeignKey(
+                null=True,
+                on_delete=django.db.models.deletion.SET_NULL,
+                related_name="suppliers",
+                to="eshop.supplier",
+                verbose_name="Поставщик",
+            ),
         ),
         migrations.DeleteModel(
-            name='Contact',
+            name="Contact",
         ),
         migrations.AddField(
-            model_name='supplier',
-            name='products',
-            field=models.ManyToManyField(null=True, related_name='products', to='eshop.product', verbose_name='Продукты'),
+            model_name="supplier",
+            name="products",
+            field=models.ManyToManyField(
+                null=True, related_name="products", to="eshop.product", verbose_name="Продукты"
+            ),
         ),
     ]
